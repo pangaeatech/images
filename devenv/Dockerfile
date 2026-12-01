@@ -4,7 +4,7 @@ FROM dhi.io/debian-base:trixie-debian13-dev@sha256:f90fd43cdf3dd94840b4dc3a2a39f
 ENV COPILOT_VIM_VERSION=1.59.0
 
 # renovate: datasource=npm depName=opencode-ai
-ENV OPENCODE_VERSION=1.19.5
+ENV OPENCODE_VERSION=1.19.6
 
 # Install dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -24,7 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         python3-venv=3.13.5-1+deb13u0+dhi0 \
         python3-dev=3.13.5-1+deb13u0+dhi0 \
         python3-poetry=2.1.2+dfsg-1+deb13u1 \
-        neovim=0.10.4-8 \
+        neovim=0.10.4-8+deb13u1 \
         rcm=1.3.4-1 \
         hub=2.14.2~ds1-1+b23
 
@@ -50,7 +50,7 @@ RUN npm install -g opencode-ai@${OPENCODE_VERSION} --allow-scripts opencode-ai
 RUN rm -Rf /var/lib/apt/lists/*
 
 # Setup home
-COPY scripts/devenv-bash.sh /etc/bash_bootstrap
+COPY bash_bootstrap.sh /etc/bash_bootstrap
 RUN echo '. /etc/bash_bootstrap' >> /etc/bash.bashrc
 
 # Creates work directory and makes globally writable (for other UIDs)
