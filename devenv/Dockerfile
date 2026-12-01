@@ -24,7 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         python3-venv=3.13.5-1+deb13u0+dhi0 \
         python3-dev=3.13.5-1+deb13u0+dhi0 \
         python3-poetry=2.1.2+dfsg-1+deb13u1 \
-        neovim=0.10.4-8 \
+        neovim=0.10.4-8+deb13u1 \
         rcm=1.3.4-1 \
         hub=2.14.2~ds1-1+b23
 
