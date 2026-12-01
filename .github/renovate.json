@@ -4,9 +4,6 @@
   "baseBranchPatterns": ["main"],
   "branchPrefix": "renovate/",
   "enabledManagers": ["custom.regex", "dockerfile"],
-  "dockerfile": {
-    "managerFilePatterns": ["/(^|/).*\\.dockerfile$/"]
-  },
   "packageRules": [
     {
       "matchDatasources": ["docker"],

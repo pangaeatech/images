@@ -50,7 +50,7 @@ RUN npm install -g opencode-ai@${OPENCODE_VERSION} --allow-scripts opencode-ai
 RUN rm -Rf /var/lib/apt/lists/*
 
 # Setup home
-COPY scripts/devenv-bash.sh /etc/bash_bootstrap
+COPY bash_bootstrap.sh /etc/bash_bootstrap
 RUN echo '. /etc/bash_bootstrap' >> /etc/bash.bashrc
 
 # Creates work directory and makes globally writable (for other UIDs)

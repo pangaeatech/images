@@ -13,20 +13,20 @@ jobs:
   discover:
     runs-on: ubuntu-latest
     outputs:
-      dockerfiles: ${{ steps.find.outputs.dockerfiles }}
+      images: ${{ steps.find.outputs.images }}
     steps:
       - uses: actions/checkout@v7
 
       - name: Find Dockerfiles
         id: find
         run: |
-          dockerfiles=$(find . -maxdepth 1 -name "*.dockerfile" -printf "%f\n" | sed -e 's/\.dockerfile$//' | sort | jq -R . | jq -sc .)
-          echo "Found Dockerfiles: $dockerfiles"
-          if [ "$dockerfiles" = "[]" ]; then
+          images=$(find . -mindepth 2 -maxdepth 2 -name Dockerfile -printf '%h\n' | sed 's#^\./##' | sort | jq -R . | jq -sc .)
+          echo "Found images: $images"
+          if [ "$images" = "[]" ]; then
             echo "No Dockerfiles found."
             exit 1
           fi
-          echo "dockerfiles=$dockerfiles" >> $GITHUB_OUTPUT
+          echo "images=$images" >> "$GITHUB_OUTPUT"
 
   build:
     needs: discover
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dockerfile: ${{ fromJSON(needs.discover.outputs.dockerfiles) }}
+        image: ${{ fromJSON(needs.discover.outputs.images) }}
     steps:
       - uses: actions/checkout@v7
 
@@ -50,17 +50,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build ${{ matrix.dockerfile }}
+      - name: Build ${{ matrix.image }}
         if: github.ref_type != 'tag'
         run: |
-          echo "Building image ${{ matrix.dockerfile }}"
+          echo "Building image ${{ matrix.image }}"
 
-          docker buildx build --attest=type=provenance,mode=max --file "${{ matrix.dockerfile }}.dockerfile" .
+          docker buildx build --attest=type=provenance,mode=max --file "${{ matrix.image }}/Dockerfile" "${{ matrix.image }}"
 
-      - name: Build and Push ${{ matrix.dockerfile }}
+      - name: Build and Push ${{ matrix.image }}
         if: github.ref_type == 'tag'
         run: |
           tag=${GITHUB_REF#refs/tags/v}
-          echo "Building and pushing image ${{ matrix.dockerfile }} for tag $tag"
+          echo "Building and pushing image ${{ matrix.image }} for tag $tag"
 
-          docker buildx build --attest=type=provenance,mode=max --file "${{ matrix.dockerfile }}.dockerfile" --push --tag "ghcr.io/${{ github.repository }}/${{ matrix.dockerfile }}:${tag}" --tag "ghcr.io/${{ github.repository }}/${{ matrix.dockerfile }}:latest" .
+          docker buildx build --attest=type=provenance,mode=max --file "${{ matrix.image }}/Dockerfile" --push --tag "ghcr.io/${{ github.repository }}/${{ matrix.image }}:${tag}" --tag "ghcr.io/${{ github.repository }}/${{ matrix.image }}:latest" "${{ matrix.image }}"
