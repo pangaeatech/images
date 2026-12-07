@@ -11,8 +11,10 @@ ENV OPENCODE_VERSION=1.19.6
 
 # Install dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        build-essential \
         jq=1.8.2-1+deb13u0+dhi1 \
-        curl=8.14.1-2+deb13u7+dhi1 \
+        curl=8.14.1-2+deb13u7+dhi2 \
         pandoc=3.1.11.1+ds-2 \
         zip=3.0-15+deb13u1+dhi1 \
         unzip=6.0-29+deb13u1+dhi1 \
@@ -31,7 +33,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install .NET SDK
 RUN touch /etc/shells
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates build-essential
 RUN curl -fsSL -o packages-microsoft-prod.deb https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb \
     && dpkg -i packages-microsoft-prod.deb \
     && rm packages-microsoft-prod.deb
