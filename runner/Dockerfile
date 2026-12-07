@@ -1,5 +1,8 @@
 FROM dhi.io/debian-base:trixie-debian13-dev@sha256:f90fd43cdf3dd94840b4dc3a2a39fd2a08578e40e7895535e2e20a1275ba6013
 
+# renovate: datasource=npm depName=@playwright/test versioning=semver
+ENV PLAYWRIGHT_VERSION=1.65
+
 # Install dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
@@ -24,8 +27,12 @@ RUN touch /etc/shells
 RUN curl -fsSL -o packages-microsoft-prod.deb https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb \
     && dpkg -i packages-microsoft-prod.deb \
     && rm packages-microsoft-prod.deb
-RUN apt-get update && apt-get install -y --no-install-recommends dotnet-sdk-10.0=10.0.404-1 
-RUN apt-get update && apt-get install -y --no-install-recommends powershell=7.6.9-1.deb
+RUN apt-get update && apt-get install -y --no-install-recommends dotnet-sdk-10.0=10.0.404-1 \
+        powershell=7.6.9-1.deb
+
+# Install Playwright
+RUN npm install -g @playwright/test@${PLAYWRIGHT_VERSION} --allow-scripts @playwright/cli
+RUN playwright install --with-deps
 
 # Delete apt cache to reduce image size
 RUN rm -Rf /var/lib/apt/lists/*
