@@ -1,3 +1,0 @@
-#!/bin/bash
-# Passthrough; markdown->textile conversion is not under test
-cat

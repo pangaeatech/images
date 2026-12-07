@@ -21,12 +21,7 @@ RUN addgroup -g 65532 -S nonroot && \
 RUN mkdir -p /work && chown nonroot:nonroot /work
 WORKDIR /work
 
-# Install Redmine Sync script
-COPY scripts/*.sh /work/
-COPY scripts/lib/ /work/lib/
-RUN chown -R 65532:65532 /work && chmod +x /work/*.sh
-
 # Switch to nonroot user
 USER 65532:65532
 
-ENTRYPOINT ["/work/redmine_sync.sh"]
+CMD ["/bin/bash"]
