@@ -33,8 +33,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
       id-token: write
+      packages: write
+      attestations: write
     strategy:
       fail-fast: false
       matrix:
