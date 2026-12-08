@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         nodejs-24=24.22.3-0 \
         npm-12=12.2.2-1 \
         git=1:2.47.3-0+deb13u1+dhi3 \
+        git-lfs=3.4.0-1+deb13u1+dhi1 \
         python3-pip=26.3-0 \
         python3-venv=3.13.5-1+deb13u0+dhi0 \
         python3-dev=3.13.5-1+deb13u0+dhi0 \
@@ -35,14 +36,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN npm install -g @playwright/test@${PLAYWRIGHT_VERSION} --allow-scripts @playwright/cli
 RUN playwright install --with-deps
 
+# Install Git LFS
+RUN git lfs install
+
 # Delete apt cache to reduce image size
 RUN rm -Rf /var/lib/apt/lists/*
-
-# Creates work directory (if it does not exist) 
-RUN mkdir -p /work && chown nonroot:nonroot /work
-WORKDIR /work
-
-# Switch to nonroot user
-USER 65532:65532
 
 CMD ["/bin/bash"]
