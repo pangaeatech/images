@@ -42,8 +42,7 @@ RUN git lfs install
 # Delete apt cache to reduce image size
 RUN rm -Rf /var/lib/apt/lists/*
 
-# Create a non-root user for GitHub Actions to use
-RUN groupadd -g 1001 runner && useradd -m -u 1001 -g 1001 runner
-USER runner
+# Switch to GitHub Actions user
+USER 1001:1001
 
 CMD ["/bin/bash"]

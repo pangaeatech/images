@@ -4,11 +4,73 @@ Docker images used for CI runners, development environments, and [Redmine](https
 
 ## Images
 
-| Image | Purpose |
-| --- | --- |
-| `runner` | GitHub Actions build and test environment based on Debian 13, including Node.js, Python, .NET, Playwright, Git LFS, and common command-line tools. |
-| `devenv` | Interactive Debian 13 development environment with the runner toolchain plus Neovim, Copilot.vim, OpenCode, rcm, and persistent dotfile support. |
-| `rmsync` | Minimal Alpine environment for Redmine automation using Node.js and common document and command-line tools. |
+### 1. `runner`
+
+GitHub Actions build and test environment based on Debian 13, including Node.js, Python, .NET, Playwright, Git LFS, and common command-line tools.
+
+Example usage:
+
+```yaml
+jobs:
+  run-playwright:
+    runs-on: ubuntu-latest
+    container: ghcr.io/pangaeatech/images/runner:latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci
+      - run: playwright test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: playwright-results
+          path: playwright-report
+```
+
+### 2. `devenv`
+
+Interactive Debian 13 development environment with the runner toolchain plus Neovim, Copilot.vim, OpenCode, rcm, and persistent dotfile support. 
+
+Example usage:
+
+```bash
+docker pull ghcr.io/pangaeatech/images/devenv:latest
+
+mkdir -p $HOME/.config/devenv/home
+echo "$(id -nu):x:$(id -u):$(id -g):$(id -nu):/home/nonroot:/bin/bash" > $HOME/.config/devenv/passwd
+docker run -it -u $(id -u):$(id -g) \
+  -v $HOME/.config/devenv/passwd:/etc/passwd:ro \
+  -v $HOME/projects/dotfiles:/mnt/dotfiles:ro \
+  -v $HOME/.config/devenv/home:/home/nonroot \
+  -v .:/home/nonroot/work \
+  -w /home/nonroot/work \
+  ghcr.io/pangaeatech/images/devenv:latest bash -l
+```
+
+### 3. `rmsync`
+
+Minimal Alpine environment for Redmine automation using Node.js and common document and command-line tools. Used in [Pangaea Reusable Workflows](https://github.com/pangaeatech/.github) 
+
+Example usage:
+
+```yaml
+jobs:
+  update-redmine:
+    runs-on: ubuntu-latest
+    container: ghcr.io/pangaeatech/images/rmsync:latest
+    steps:
+      - run: |
+          curl -s -X GET -H "X-Redmine-API-Key: ${RM_KEY}" "$RM_URL/issues.json?project_id=${RM_PROJ}&cf_${RM_FIELD_ID}=${PR_NUM}&status_id=*" > /tmp/issues.txt
+          jq --null-input --arg key "$RM_KEY" --arg body "$BODY" '{key:$key,issue:{notes:$body}}' > /tmp/body.json
+          for RM_ISSUE in $(cat /tmp/issues.txt | jq '.issues[]?.id'); do
+          curl -s -X PUT -H "Content-Type: application/json" -d "@/tmp/body.json" "${RM_URL}/issues/${RM_ISSUE}.json"
+          done;
+        env:
+          PR_NUM: ${{ inputs.pr_num }}
+          BODY: ${{ inputs.body }}
+          RM_PROJ: ${{ inputs.rm_project_id }}
+          RM_FIELD_ID: ${{ inputs.rm_field_id }}
+          RM_URL: ${{ inputs.rm_url }}
+          RM_KEY: ${{ secrets.rm_key }}
+```
 
 ## Requirements
 
