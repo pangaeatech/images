@@ -1,4 +1,4 @@
-name: Build Images
+name: Build and Test Images
 
 on:
   push:
@@ -65,3 +65,29 @@ jobs:
           echo "Building and pushing image ${{ matrix.image }} for tag $tag"
 
           docker buildx build --attest=type=provenance,mode=max --file "${{ matrix.image }}/Dockerfile" --push --tag "ghcr.io/${{ github.repository }}/${{ matrix.image }}:${tag}" --tag "ghcr.io/${{ github.repository }}/${{ matrix.image }}:latest" "${{ matrix.image }}"
+
+  test:
+    needs: discover
+    runs-on: ubuntu-latest
+    if: github.ref_type != 'tag'
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ${{ fromJSON(needs.discover.outputs.images) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build ${{ matrix.image }}
+        run: |
+          docker buildx build --file "${{ matrix.image }}/Dockerfile" "${{ matrix.image }}" --tag "images-${{ matrix.image }}:test" --load
+
+      - name: Test ${{ matrix.image }}
+        run: |
+          docker run --rm \
+            --volume "$PWD/${{ matrix.image }}/tests:/tests:ro" \
+            "images-${{ matrix.image }}:test" \
+            bash -c 'set -e; for test in /tests/*.sh; do echo "Running $test"; bash "$test"; done'
