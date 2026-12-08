@@ -56,7 +56,7 @@ jobs:
         run: |
           echo "Building image ${{ matrix.image }}"
 
-          docker buildx build --attest=type=provenance,mode=max \
+          docker buildx build --provenance=false --sbom=false \
             --file "${{ matrix.image }}/Dockerfile" \
             --tag "images-${{ matrix.image }}:test" \
             --output "type=docker,dest=${RUNNER_TEMP}/${{ matrix.image }}.tar" \
