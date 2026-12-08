@@ -33,6 +33,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         powershell=7.6.9-1.deb
 
 # Install Playwright
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 RUN npm install -g @playwright/test@${PLAYWRIGHT_VERSION} --allow-scripts @playwright/cli
 RUN playwright install --with-deps
 
