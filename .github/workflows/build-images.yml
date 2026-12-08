@@ -1,4 +1,4 @@
-name: Build Images
+name: Build and Test Images
 
 on:
   push:
@@ -56,7 +56,19 @@ jobs:
         run: |
           echo "Building image ${{ matrix.image }}"
 
-          docker buildx build --attest=type=provenance,mode=max --file "${{ matrix.image }}/Dockerfile" "${{ matrix.image }}"
+          docker buildx build --provenance=false --sbom=false \
+            --file "${{ matrix.image }}/Dockerfile" \
+            --tag "images-${{ matrix.image }}:test" \
+            --output "type=docker,dest=${RUNNER_TEMP}/${{ matrix.image }}.tar" \
+            "${{ matrix.image }}"
+
+      - name: Upload ${{ matrix.image }} image
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v6
+        with:
+          name: image-${{ matrix.image }}
+          path: ${{ runner.temp }}/${{ matrix.image }}.tar
+          retention-days: 1
 
       - name: Build and Push ${{ matrix.image }}
         if: github.ref_type == 'tag'
@@ -65,3 +77,31 @@ jobs:
           echo "Building and pushing image ${{ matrix.image }} for tag $tag"
 
           docker buildx build --attest=type=provenance,mode=max --file "${{ matrix.image }}/Dockerfile" --push --tag "ghcr.io/${{ github.repository }}/${{ matrix.image }}:${tag}" --tag "ghcr.io/${{ github.repository }}/${{ matrix.image }}:latest" "${{ matrix.image }}"
+
+  test:
+    needs: [discover, build]
+    runs-on: ubuntu-latest
+    if: github.ref_type != 'tag'
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ${{ fromJSON(needs.discover.outputs.images) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: image-${{ matrix.image }}
+          path: ${{ runner.temp }}
+
+      - name: Load ${{ matrix.image }} image
+        run: docker load --input "${RUNNER_TEMP}/${{ matrix.image }}.tar"
+
+      - name: Test ${{ matrix.image }}
+        run: |
+          docker run --rm \
+            --volume "$PWD/${{ matrix.image }}/tests:/tests:ro" \
+            "images-${{ matrix.image }}:test" \
+            bash -c 'set -e; for test in /tests/*.sh; do echo "Running $test"; bash "$test"; done'
