@@ -52,6 +52,7 @@ RUN curl -L -o /tmp/copilot.vim.tar.gz https://github.com/github/copilot.vim/arc
 RUN npm install -g opencode-ai@${OPENCODE_VERSION} --allow-scripts opencode-ai
 
 # Install Playwright
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 RUN npm install -g @playwright/test@${PLAYWRIGHT_VERSION} --allow-scripts @playwright/cli
 RUN playwright install --with-deps
 

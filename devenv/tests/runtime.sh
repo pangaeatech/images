@@ -23,3 +23,6 @@ git lfs version >/dev/null
 playwright --version >/dev/null
 nvim --headless '+quit' >/dev/null 2>&1
 opencode --version >/dev/null
+
+playwright screenshot --browser chromium https://google.com shot.png
+test -s shot.png
