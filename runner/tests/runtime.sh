@@ -16,5 +16,5 @@ pwsh -NoProfile -Command '$PSVersionTable.PSVersion.Major -ge 7' >/dev/null
 git lfs version >/dev/null
 playwright --version >/dev/null
 
-playwright screenshot --browser chromium https://google.com shot.png
-test -s shot.png
+playwright screenshot --browser chromium https://google.com /tmp/shot.png
+test -s /tmp/shot.png
