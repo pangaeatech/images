@@ -3,7 +3,7 @@ set -euo pipefail
 
 test "$(id -u)" -eq 1001
 
-test_file=$(mktemp "$PWD/.container-test.XXXXXX")
+test_file=$(mktemp "/tmp/.container-test.XXXXXX")
 trap 'rm -f "$test_file"' EXIT
 printf 'writable\n' > "$test_file"
 test -s "$test_file"
