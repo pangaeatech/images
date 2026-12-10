@@ -64,7 +64,7 @@ jobs:
 
       - name: Upload ${{ matrix.image }} image
         if: github.ref_type != 'tag'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: image-${{ matrix.image }}
           path: ${{ runner.temp }}/${{ matrix.image }}.tar
