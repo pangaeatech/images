@@ -1,9 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>pangaeatech/.github"],
-  "baseBranchPatterns": ["main"],
-  "branchPrefix": "renovate/",
-  "enabledManagers": ["custom.regex", "dockerfile"],
+  "enabledManagers": ["custom.regex", "dockerfile", "docker", "github-actions"],
   "packageRules": [
     {
       "matchDatasources": ["docker"],
