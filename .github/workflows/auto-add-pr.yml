@@ -1,5 +1,4 @@
 name: Automatically Create PR on New Branches
-concurrency: auto-pr-${{ github.ref }}
 on:
   push:
     branches-ignore:
@@ -7,6 +6,10 @@ on:
       - "dependabot/**"
       - "renovate/**"
       - "whitesource/**"
+
+concurrency:
+  group: auto-pr-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
