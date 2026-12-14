@@ -9,8 +9,6 @@ ENV COPILOT_VIM_VERSION=1.59.0
 # renovate: datasource=npm depName=opencode-ai
 ENV OPENCODE_VERSION=1.19.6
 
-ENV NPM_CONFIG_CACHE=/tmp/.npm
-
 # Install dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
@@ -73,10 +71,6 @@ RUN mkdir -p /home/nonroot/work \
     && chmod -R 666 /home/nonroot \
     && chmod 777 /home/nonroot \
     && chmod 777 /home/nonroot/work
-
-# Fixing npm cache permissions for non-root user
-RUN npm cache clean --force
-RUN chown -R 65532:65532 "/tmp/.npm"
 
 WORKDIR /home/nonroot/work
 

@@ -3,8 +3,6 @@ FROM dhi.io/debian-base:trixie-debian13-dev@sha256:f90fd43cdf3dd94840b4dc3a2a39f
 # renovate: datasource=npm depName=@playwright/test versioning=semver
 ENV PLAYWRIGHT_VERSION=1.65
 
-ENV NPM_CONFIG_CACHE=/tmp/.npm
-
 # Install dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
@@ -44,10 +42,6 @@ RUN git lfs install
 
 # Delete apt cache to reduce image size
 RUN rm -Rf /var/lib/apt/lists/*
-
-# Fixing npm cache permissions for non-root user
-RUN npm cache clean --force
-RUN chown -R 1001:1001 "/tmp/.npm"
 
 # Create work directory
 RUN mkdir -p /work && chown 1001:1001 /work
