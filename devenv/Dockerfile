@@ -20,7 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         unzip=6.0-29+deb13u1+dhi1 \
         gh=2.46.0-3 \
         doxygen=1.9.8+ds-2.1 \
-        nodejs-24=24.22.3-0 \
+        nodejs-26=26.15.0-0 \
         npm-12=12.2.2-1 \
         git=1:2.47.3-0+deb13u1+dhi3 \
         git-lfs=3.8.1-9 \
