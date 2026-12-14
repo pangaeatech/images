@@ -4,6 +4,11 @@ set -euo pipefail
 test "$(id -u)" -eq 1001
 test "$(pwd)" = /work
 
+test_file=$(mktemp "$PWD/.container-test.XXXXXX")
+trap 'rm -f "$test_file"' EXIT
+printf 'writable\n' > "$test_file"
+test -s "$test_file"
+
 test_file=$(mktemp "/tmp/.container-test.XXXXXX")
 trap 'rm -f "$test_file"' EXIT
 printf 'writable\n' > "$test_file"
@@ -17,7 +22,7 @@ pwsh -NoProfile -Command '$PSVersionTable.PSVersion.Major -ge 7' >/dev/null
 git lfs version >/dev/null
 playwright --version >/dev/null
 
-playwright screenshot --browser chromium https://google.com /tmp/shot.png
-test -s /tmp/shot.png
+playwright screenshot --browser chromium https://google.com shot.png
+test -s shot.png
 
 npm install prettier
