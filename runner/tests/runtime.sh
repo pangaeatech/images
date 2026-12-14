@@ -18,3 +18,5 @@ playwright --version >/dev/null
 
 playwright screenshot --browser chromium https://google.com /tmp/shot.png
 test -s /tmp/shot.png
+
+npm install prettier

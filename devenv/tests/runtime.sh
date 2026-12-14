@@ -26,3 +26,5 @@ opencode --version >/dev/null
 
 playwright screenshot --browser chromium https://google.com shot.png
 test -s shot.png
+
+npm install prettier

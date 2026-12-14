@@ -19,3 +19,5 @@ node -e "if (process.version === '') process.exit(1)"
 npm --version >/dev/null
 curl --version >/dev/null
 pandoc --from=markdown --to=plain <<< 'test' | grep -q test
+
+npm install prettier
