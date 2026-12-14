@@ -45,6 +45,9 @@ RUN git lfs install
 # Delete apt cache to reduce image size
 RUN rm -Rf /var/lib/apt/lists/*
 
+# Fixing npm cache permissions for non-root user
+RUN chown -R 1001:1001 "/tmp/.npm"
+
 # Switch to GitHub Actions user
 USER 1001:1001
 
