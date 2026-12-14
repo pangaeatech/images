@@ -14,13 +14,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
         build-essential \
         jq=1.8.2-1+deb13u0+dhi1 \
-        curl=8.14.1-2+deb13u7+dhi2 \
+        curl=8.14.1-2+deb13u7+dhi3 \
         pandoc=3.1.11.1+ds-2 \
         zip=3.0-15+deb13u1+dhi1 \
         unzip=6.0-29+deb13u1+dhi1 \
         gh=2.46.0-3 \
         doxygen=1.9.8+ds-2.1 \
-        nodejs-24=24.22.3-0 \
+        nodejs-26=26.15.0-0 \
         npm-12=12.2.2-1 \
         git=1:2.47.3-0+deb13u1+dhi3 \
         git-lfs=3.8.1-9 \
