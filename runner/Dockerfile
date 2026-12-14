@@ -49,6 +49,10 @@ RUN rm -Rf /var/lib/apt/lists/*
 RUN npm cache clean --force
 RUN chown -R 1001:1001 "/tmp/.npm"
 
+# Create work directory
+RUN mkdir -p /work && chown 1001:1001 /work
+WORKDIR /work
+
 # Switch to GitHub Actions user
 USER 1001:1001
 

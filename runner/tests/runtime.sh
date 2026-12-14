@@ -2,6 +2,7 @@
 set -euo pipefail
 
 test "$(id -u)" -eq 1001
+test "$(pwd)" = /work
 
 test_file=$(mktemp "/tmp/.container-test.XXXXXX")
 trap 'rm -f "$test_file"' EXIT
