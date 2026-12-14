@@ -23,6 +23,9 @@ RUN addgroup -g 65532 -S nonroot && \
 RUN mkdir -p /work && chown nonroot:nonroot /work
 WORKDIR /work
 
+# Fixing npm cache permissions for non-root user
+RUN chown -R 65532:65532 "/tmp/.npm"
+
 # Switch to nonroot user
 USER 65532:65532
 
