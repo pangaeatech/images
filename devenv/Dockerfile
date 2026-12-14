@@ -75,6 +75,7 @@ RUN mkdir -p /home/nonroot/work \
     && chmod 777 /home/nonroot/work
 
 # Fixing npm cache permissions for non-root user
+RUN npm cache clean --force
 RUN chown -R 65532:65532 "/tmp/.npm"
 
 WORKDIR /home/nonroot/work

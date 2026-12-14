@@ -46,6 +46,7 @@ RUN git lfs install
 RUN rm -Rf /var/lib/apt/lists/*
 
 # Fixing npm cache permissions for non-root user
+RUN npm cache clean --force
 RUN chown -R 1001:1001 "/tmp/.npm"
 
 # Switch to GitHub Actions user
