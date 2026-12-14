@@ -3,6 +3,8 @@ FROM dhi.io/debian-base:trixie-debian13-dev@sha256:f90fd43cdf3dd94840b4dc3a2a39f
 # renovate: datasource=npm depName=@playwright/test versioning=semver
 ENV PLAYWRIGHT_VERSION=1.65
 
+ENV NPM_CONFIG_CACHE=/tmp/.npm
+
 # Install dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \

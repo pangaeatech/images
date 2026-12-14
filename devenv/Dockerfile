@@ -9,6 +9,8 @@ ENV COPILOT_VIM_VERSION=1.59.0
 # renovate: datasource=npm depName=opencode-ai
 ENV OPENCODE_VERSION=1.19.6
 
+ENV NPM_CONFIG_CACHE=/tmp/.npm
+
 # Install dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
