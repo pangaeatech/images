@@ -1,5 +1,6 @@
-#!/usr/bin/env bash
 set -euo pipefail
+
+[ -n "$BASH_VERSION" ] || { echo "This script must be run in bash" >&2; exit 1; }
 
 test "$(id -u)" -eq 65532
 test "$(pwd)" = /home/nonroot/work
