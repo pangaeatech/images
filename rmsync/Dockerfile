@@ -23,6 +23,10 @@ RUN addgroup -g 1001 -S nonroot && \
 RUN mkdir -p /work && chown nonroot:nonroot /work
 WORKDIR /work
 
+# Always use bash as the shell, even when /bin/sh is requested
+RUN ln -sf /bin/bash /bin/sh
+SHELL ["/bin/bash", "-c"]
+
 # Switch to nonroot user
 USER 1001:1001
 
