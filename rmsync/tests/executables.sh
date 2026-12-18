@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 set -euo pipefail
 
 for executable in bash jq curl pandoc zip unzip gh node npm; do

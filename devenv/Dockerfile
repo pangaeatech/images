@@ -74,6 +74,10 @@ RUN mkdir -p /home/nonroot/work \
 
 WORKDIR /home/nonroot/work
 
+# Always use bash as the shell, even when /bin/sh is requested
+RUN ln -sf /bin/bash /bin/sh
+SHELL ["/bin/bash", "-c"]
+
 # Switch to nonroot user
 USER 65532:65532
 

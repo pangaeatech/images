@@ -53,6 +53,10 @@ RUN chown -R 1001:1001 "/tmp/.npm"
 RUN mkdir -p /work && chown 1001:1001 /work
 WORKDIR /work
 
+# Always use bash as the shell, even when /bin/sh is requested
+RUN ln -sf /bin/bash /bin/sh
+SHELL ["/bin/bash", "-c"]
+
 # Switch to GitHub Actions user
 USER 1001:1001
 
