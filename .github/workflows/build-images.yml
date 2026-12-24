@@ -1,4 +1,4 @@
-name: Build and Test Images
+name: Test
 
 on:
   push:
